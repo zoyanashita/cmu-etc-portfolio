@@ -1,0 +1,234 @@
+/* =========================================================
+   ETC portfolio page: additions on top of style.css.
+   ========================================================= */
+
+/* ---------- theme: sampled from the hero photo ----------
+   Overrides style.css's color tokens for this page only. The photo is mostly
+   warm near-black with a glowing doorway (peach), an EXIT sign (red), and
+   violet stage light. Token names stay the same, so --mustard is now the
+   peach accent and --rose is the EXIT red. */
+:root {
+    --forest: #1A161C;        /* hero + dark sections: warm charcoal */
+    --forest-deep: #0F0D11;   /* header */
+    --ink: #141116;           /* text + footer */
+    --paper: #F6F2ED;         /* page background, warm off-white */
+    --paper-dim: #ECE5DE;     /* alternate section background */
+    --mustard: #F2A97C;       /* main accent: doorway glow (buttons, links on dark, outlines) */
+    --rose: #B53A42;          /* secondary accent: EXIT-sign red (dates, labels, arrows) */
+    --violet: #A982C9;        /* stage-light violet, used sparingly */
+}
+
+/* Second outlined name picks up the violet stage light */
+.hero__echo--2 { -webkit-text-stroke-color: var(--violet); }
+
+/* Placeholder boxes used a hard-coded green; retint them */
+.media-ph {
+    color: var(--forest);
+    border-color: var(--forest);
+    background:
+        repeating-linear-gradient(135deg, transparent 0 10px, rgba(26, 22, 28, 0.08) 10px 11px),
+        var(--paper-dim);
+}
+
+.etc-meta {
+    margin-top: 1rem;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--mustard);
+}
+
+.etc-count {
+    margin: 0;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--forest);
+}
+
+/* Numbered project list: a big outlined number per card,
+   echoing the hero's outlined "depth slices". */
+.etc-projects {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    counter-reset: project;
+}
+.etc-projects > li { counter-increment: project; }
+.etc-projects > li::before {
+    content: counter(project, decimal-leading-zero);
+    display: block;
+    font-family: var(--display);
+    font-size: var(--step-3);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--forest);
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- clickable media ---------- */
+.etc-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--ink);
+    cursor: zoom-in;
+    font: inherit;
+}
+.etc-thumb > img,
+.etc-thumb > video {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+.video-thumb.etc-thumb { cursor: pointer; }
+.etc-thumb:hover .media-zoom__hint,
+.etc-thumb:focus-visible .media-zoom__hint { opacity: 1; }
+.etc-thumb:hover > img,
+.etc-thumb:hover > video { opacity: 0.92; }
+
+/* "Video" link that opens the lightbox but looks like the other links */
+.etc-linkbtn {
+    font: inherit; font-weight: 600;
+    background: none; border: 0; padding: 0; color: inherit; cursor: pointer;
+    text-decoration: underline; text-decoration-color: var(--rose);
+    text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+}
+
+/* ---------- art gallery card ---------- */
+.project--gallery { display: block; }
+.project--gallery .project__summary { margin-bottom: 1.5rem; }
+.etc-art-grid {
+    display: grid;
+    gap: 0.75rem;
+}
+
+/* Hero portrait as a real photo */
+.hero__portrait img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 35%;
+}
+
+/* Lightbox media sizing (images, local video, and 16:9 embeds) */
+.lightbox__body img,
+.lightbox__body video { max-height: 78vh; width: auto; max-width: 100%; margin-inline: auto; }
+.lightbox__body .yt { aspect-ratio: 16 / 9; width: 100%; }
+.lightbox__body iframe { width: 100%; height: 100%; border: 0; }
+
+/* Keep the research section quiet so the work leads */
+#research .pub__title { font-size: 1.15rem; }
+
+/* Six art tiles: three columns so the grid fills evenly */
+.etc-art-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 560px) { .etc-art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Nav jumps: land with the section title just under the header,
+   instead of showing the section's full top padding */
+.section[id] { scroll-margin-top: calc(1.75rem - var(--section-space)); }
+
+/* ---------- research: vertical photo on the left, papers on the right ---------- */
+.etc-research {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+    margin-top: 1.5rem;
+}
+.etc-research__photo { margin: 0; }
+.etc-research__photo .etc-thumb > img {
+    aspect-ratio: 3 / 4;          /* iPhone portrait */
+    object-fit: cover;
+}
+.etc-research .pub-list { margin-top: 0; }
+@media (max-width: 760px) {
+    .etc-research { grid-template-columns: minmax(0, 1fr); }
+    .etc-research__photo { max-width: 22rem; }
+}
+
+/* ---------- contact: one panel with photo, link cards, and a message form ---------- */
+.etc-contact {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    align-items: center;                 /* no panel: content runs the full width like the other sections */
+}
+.etc-contact__photo { margin: 0; }
+.etc-contact__photo img {
+    width: 100%; height: auto;
+    aspect-ratio: 1 / 1;                 /* square, so the panel stays short */
+    object-fit: cover; object-position: 50% 30%;
+}
+.etc-contact__body { padding: 0; }
+.etc-contact__title {
+    font-family: var(--display);
+    font-size: var(--step-2);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+}
+.etc-contact__intro { color: rgba(246, 242, 237, 0.75); font-size: var(--step--1); margin-bottom: 1rem; }
+
+.etc-contact__cards {
+    list-style: none; margin: 0 0 1rem; padding: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem;
+}
+.etc-card {
+    display: block; height: 100%;
+    padding: 0.6rem 0.9rem;
+    background: #2C2630;
+    border-left: 4px solid var(--card, var(--mustard));
+    text-decoration: none;
+    transition: background 0.15s, transform 0.15s;
+}
+.etc-card:hover { background: #363039; transform: translateY(-2px); }
+.etc-card__label { display: block; font-weight: 600; font-size: var(--step--1); }
+.etc-card__value { display: block; font-size: 0.8rem; color: rgba(246, 242, 237, 0.7); overflow-wrap: anywhere; }
+.etc-card--peach  { --card: var(--mustard); }
+.etc-card--red    { --card: #D65A5F; }      /* EXIT red, lifted for the dark panel */
+.etc-card--violet { --card: var(--violet); }
+.etc-card--gold   { --card: #F2CA91; }      /* warm highlight from the photo */
+
+.etc-form__head { font-weight: 600; font-size: var(--step--1); margin-bottom: 0.4rem; }
+/* name + message side by side, Send on the right: one compact row */
+.etc-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+    gap: 0.5rem;
+    align-items: stretch;
+}
+.etc-form__head { grid-column: 1 / -1; }
+.etc-form input,
+.etc-form textarea {
+    width: 100%;
+    font: inherit; color: var(--paper);
+    background: #2C2630;
+    border: 1px solid rgba(246, 242, 237, 0.14);
+    border-radius: 0;
+    padding: 0.6rem 0.9rem;
+    font-size: var(--step--1);
+    resize: none;
+}
+.etc-form input::placeholder,
+.etc-form textarea::placeholder { color: rgba(246, 242, 237, 0.45); }
+.etc-form input:focus,
+.etc-form textarea:focus { outline: 2px solid var(--mustard); outline-offset: 1px; }
+.etc-form__send {
+    font: inherit; font-weight: 600;
+    background: var(--mustard); color: var(--ink);
+    border: 0; border-radius: 999px;
+    padding: 0 1.5rem; cursor: pointer;
+}
+.etc-form__send:hover { background: var(--paper); }
+
+@media (max-width: 860px) {
+    .etc-contact { grid-template-columns: minmax(0, 1fr); }
+    .etc-contact__photo { max-width: 16rem; }
+    .etc-form { grid-template-columns: minmax(0, 1fr); }
+    .etc-form__send { justify-self: start; padding: 0.6rem 1.5rem; }
+}
+@media (max-width: 480px) { .etc-contact__cards { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zoya Rahman — Portfolio for the Entertainment Technology Center</title>
+    <meta name="description" content="Selected interactive, physical, film, and art work by Zoya Rahman.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Shared site styles (copy of style.css from the main portfolio repo), then the ETC-page additions -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="etc.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ======================= NAV ======================= -->
+<header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+        <a class="nav__brand" href="#top">Zoya Rahman</a>
+        <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">
+            <span class="visually-hidden">Menu</span>
+            <span class="nav__toggle-bar" aria-hidden="true"></span>
+        </button>
+        <ul class="nav__links" id="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a class="nav__cv" href="assets/Zoya_Rahman_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main">
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top">
+    <div class="wrap hero__grid">
+        <div>
+            <h1 class="hero__name" aria-label="Zoya Rahman">
+                <span class="hero__solid">Zoya Rahman</span>
+                <span class="hero__echo" aria-hidden="true">Zoya Rahman</span>
+                <span class="hero__echo hero__echo--2" aria-hidden="true">Zoya Rahman</span>
+            </h1>
+            <p class="hero__lede">
+                I make interactive experiences through creative technology. My work gets people to engage with technology in new ways and see things differently.
+            </p>
+            <p class="etc-meta">B.S. Computer Science · B.A. Immersive Media Design · University of Maryland, May 2027</p>
+            <ul class="hero__links">
+                <li><a href="#work">See the work</a></li>
+                <li><a href="mailto:zrahman1@terpmail.umd.edu">Email me</a></li>
+            </ul>
+        </div>
+        <figure class="hero__portrait">
+            <img src="assets/images/exhibiting.jpg" alt="Zoya Rahman showing her work to visitors at an exhibition" width="900" height="600">
+        </figure>
+    </div>
+</section>
+
+<!-- ======================= WORK =======================
+     Every clickable thumbnail is a <button data-lightbox ...>. Types:
+       data-type="image"   data-src="path.jpg"
+       data-type="video"   data-src="path.mp4"
+       data-type="youtube" data-youtube-id="VIDEO_ID"
+       data-type="drive"   data-drive-id="GOOGLE_DRIVE_FILE_ID"
+     etc.js opens each one in the lightbox. -->
+<section class="section work" id="work">
+    <div class="wrap">
+        <div class="work__head">
+            <h2 class="section-title">Selected Work</h2>
+            <p class="etc-count"><span id="project-count">7</span> projects · click any image to expand</p>
+        </div>
+
+        <ol class="etc-projects">
+
+            <!-- 1. MEMENTO OF SELF -->
+            <li>
+                <article class="project" id="memento">
+                    <div class="project__media">
+                        <button class="video-thumb etc-thumb" type="button" data-lightbox data-type="youtube"
+                            data-youtube-id="CquQ9Ioq-lQ" data-title="Memento of Self: project showcase">
+                            <img src="assets/images/memento.jpeg" alt="Reconstructed portrait from the Memento of Self photobooth">
+                            <span class="video-thumb__play">▶ Watch showcase</span>
+                        </button>
+                    </div>
+                    <div class="project__body">
+                        <p class="project__lens">Installation · 3D capture</p>
+                        <p class="project__context">Summer 2026 · New Works Incubator Showcase &amp; Henson Mania</p>
+                        <h3 class="project__title">Memento of Self</h3>
+                        <p class="project__summary">Press the button, wait out the countdown, and the booth photographs you, reconstructs you in 3D, and prints your portrait on black-and-white receipt paper. A QR code at the bottom lets you download the full-color version.</p>
+                        <div class="project__pipeline">
+                            <div class="pipeline__lane">
+                                <span class="pipeline__label">Pipeline</span>
+                                <ol class="pipeline__steps">
+                                    <li>Button + countdown</li><li>7-camera capture</li><li>Gaussian Splatting</li><li>Receipt print + QR code</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <dl class="project__facts">
+                        <div><dt>My role</dt><dd>Project lead, with Abdul Rahem. I built the sparse-view reconstruction pipeline and designed and fabricated the booth.</dd></div>
+                        <div><dt>Tools</dt><dd>Multi-camera array · Gaussian Splatting · receipt printer · woodworking · physical computing · UI design</dd></div>
+                    </dl>
+                    <ul class="project__links">
+                        <li><a href="https://youtu.be/CquQ9Ioq-lQ" target="_blank" rel="noopener">Showcase video</a></li>
+                    </ul>
+                </article>
+            </li>
+
+            <!-- 2. PULSE-ACTIVATED OFFICE -->
+            <li>
+                <article class="project" id="pulse">
+                    <div class="project__media">
+                                                <button class="etc-thumb" type="button" data-lightbox data-type="video"
+                            data-src="assets/touchdesigner/pulse.mp4" data-title="Inside the Office">
+                            <video muted loop playsinline autoplay preload="metadata"
+                                src="assets/touchdesigner/pulse.mp4"
+                                aria-label="Photogrammetry scan of an empty office distorting with the viewer's pulse"></video>
+                            <span class="media-zoom__hint">Expand</span>
+                        </button>
+                    </div>
+                    <div class="project__body">
+                        <p class="project__lens">Biosensing · Photogrammetry</p>
+                        <p class="project__context">Spring 2026 · ARTT 370</p>
+                        <h3 class="project__title">Inside the Office</h3>
+                        <p class="project__summary">A photogrammetry scan of an empty office that reacts to your heartbeat. A pulse oximeter streams your pulse into TouchDesigner, which pushes the room's pixels along the z-axis, so the space shifts and distorts with you, evoking the anxiety of a corporate space.</p>
+                        <div class="project__pipeline">
+                            <div class="pipeline__lane">
+                                <span class="pipeline__label">Scan</span>
+                                <ol class="pipeline__steps">
+                                    <li>RealityScan</li><li>Blender cleanup</li><li>Flat image in TouchDesigner</li>
+                                </ol>
+                            </div>
+                            <div class="pipeline__lane">
+                                <span class="pipeline__label">Input</span>
+                                <ol class="pipeline__steps">
+                                    <li>Pulse oximeter (Bluetooth)</li><li>Heart rate</li><li>Z-axis pixel distortion</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <dl class="project__facts">
+                        <div><dt>My role</dt><dd>Solo. I scanned and cleaned up the office model, connected the pulse oximeter over Bluetooth, and built the pulse-driven distortion in TouchDesigner.</dd></div>
+                        <div><dt>Tools</dt><dd>BerryMed pulse oximeter (Bluetooth) · RealityScan · Blender · TouchDesigner</dd></div>
+                    </dl>
+                </article>
+            </li>
+
+            <!-- 3. THE CAVE FROM WITHIN (film) -->
+            <li>
+                <article class="project" id="cave">
+                    <div class="project__media">
+                        <button class="video-thumb etc-thumb" type="button" data-lightbox data-type="youtube"
+                            data-youtube-id="ta6zT9XNFZU" data-title="The Cave from Within">
+                            <img src="assets/images/cave_within.png" alt="Still from the animated short film The Cave from Within">
+                            <span class="video-thumb__play">▶ Watch film</span>
+                        </button>
+                    </div>
+                    <div class="project__body">
+                        <p class="project__lens">Animated short film</p>
+                        <p class="project__context">Fall 2026 · IMDM 390</p>
+                        <h3 class="project__title"><em>The Cave from Within</em></h3>
+                        <p class="project__summary">A deep, dark cave built around a central elevated tree, inspired by the grand spaces open-world games invite you to explore. Rather than telling a story, the film showcases one detailed space our team developed over a semester.</p>
+                    </div>
+                    <dl class="project__facts">
+                        <div><dt>My role</dt><dd>Team of 3. I was the artistic director and worked on modeling and lighting.</dd></div>
+                        <div><dt>Tools</dt><dd>Blender · Geometry Nodes · procedural modeling</dd></div>
+                    </dl>
+                    <ul class="project__links">
+                        <li><a href="https://youtu.be/ta6zT9XNFZU" target="_blank" rel="noopener">Watch the film</a></li>
+                    </ul>
+                </article>
+            </li>
+
+            <!-- 4. VGGT PHOTOBOOTH -->
+            <li>
+                <article class="project" id="vggt">
+                    <div class="project__media">
+                        <button class="video-thumb etc-thumb" type="button" data-lightbox data-type="drive"
+                            data-drive-id="1GIk_OWrg0tbcPiOrVgbeEiBsMk1IcYGX" data-title="VGGT Photobooth demo">
+                            <img src="https://zoyanashita.github.io/vggt_photobooth/img/exhibit.jpeg"
+                                alt="VGGT Photobooth on a vertical display in the IMD department hallway" loading="lazy">
+                            <span class="video-thumb__play">▶ Watch demo</span>
+                        </button>
+                    </div>
+                    <div class="project__body">
+                        <p class="project__lens">Interactive installation</p>
+                        <p class="project__context">Fall 2026 · On display in the IMD Department since December 2026</p>
+                        <h3 class="project__title"><a href="https://zoyanashita.github.io/vggt_photobooth/" target="_blank" rel="noopener">VGGT Photobooth</a></h3>
+                        <p class="project__summary">A photobooth that rebuilds a visitor's webcam photo in 3D and shows the photo, predicted depth, and point cloud side by side. Rotating to the side exposes how flat a single view really is, and that gap between the front view and the side view is the subject of the piece.</p>
+                        <div class="project__pipeline">
+                            <div class="pipeline__lane">
+                                <span class="pipeline__label">Pipeline</span>
+                                <ol class="pipeline__steps">
+                                    <li>Webcam photo</li><li>VGGT depth + camera</li><li>Unproject</li><li>Confidence filter</li>
+                                </ol>
+                            </div>
+                            <div class="pipeline__lane">
+                                <span class="pipeline__label">Input</span>
+                                <ol class="pipeline__steps">
+                                    <li>Hand gesture</li><li>Capture / rotate / zoom</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <dl class="project__facts">
+                        <div><dt>My role</dt><dd>Solo, ARTT 479A (advised by Prof. Cy Keener). I built the reconstruction pipeline and the touch-free gesture interface.</dd></div>
+                        <div><dt>Tools</dt><dd>VGGT · MediaPipe · Python</dd></div>
+                    </dl>
+                    <ul class="project__links">
+                        <li><a href="https://zoyanashita.github.io/vggt_photobooth/" target="_blank" rel="noopener">Project page</a></li>
+                        <li><a href="https://drive.google.com/file/d/1GIk_OWrg0tbcPiOrVgbeEiBsMk1IcYGX/view?usp=sharing" target="_blank" rel="noopener">Video</a></li>
+                        <li><a href="https://github.com/zoyanashita/vggt_photobooth" target="_blank" rel="noopener">Code</a></li>
+                    </ul>
+                </article>
+            </li>
+
+            <!-- 5. INTO THE VEINS -->
+            <li>
+                <article class="project" id="veins">
+                    <div class="project__media">
+                        <button class="etc-thumb" type="button" data-lightbox data-type="video"
+                            data-src="assets/touchdesigner/blood.mp4" data-title="Into the Veins" data-muted>
+                            <video muted loop playsinline autoplay preload="metadata"
+                                src="assets/touchdesigner/blood.mp4"
+                                aria-label="Particle cells following a viewer's hands"></video>
+                            <span class="media-zoom__hint">Expand</span>
+                        </button>
+                    </div>
+                    <div class="project__body">
+                        <p class="project__lens">Interactive installation</p>
+                        <p class="project__context">Spring 2026 · ARTT 370 · On display July – December 2026</p>
+                        <h3 class="project__title">Into the Veins</h3>
+                        <p class="project__summary">Wave your hands and two streams of glowing cells follow them through a pulsing, vein-like space, built with hand tracking and audio-reactive rendering.</p>
+                    </div>
+                    <dl class="project__facts">
+                        <div><dt>My role</dt><dd>Solo. I built the hand-tracking interaction, the particle system, and the audio-reactive visuals in TouchDesigner.</dd></div>
+                        <div><dt>Tools</dt><dd>TouchDesigner · MediaPipe hand tracking · audio-reactive rendering</dd></div>
+                    </dl>
+                    <p class="project__credit">Music: "SKINS" (instrumental) by DPR IAN.</p>
+                </article>
+            </li>
+
+            <!-- 6. TRADITIONAL & DIGITAL ART (grid; every tile opens in the lightbox) -->
+            <li>
+                <article class="project project--gallery" id="art">
+                    <div class="project__body">
+                        <p class="project__lens">Traditional &amp; digital art</p>
+                        <h3 class="project__title">Drawing, Collage &amp; Animation</h3>
+                        <p class="project__summary">My traditional art grounds my technical work in core design principles: balance, composition, and attention to detail.</p>
+                    </div>
+                    <!-- Six tiles. The hover label is also the lightbox title. -->
+                    <div class="etc-art-grid">
+                        <button class="art-tile" type="button" data-lightbox data-type="image" data-src="assets/images/old-portfolio/Charcoal.jpeg" data-title="Still life · charcoal">
+                            <img src="assets/images/old-portfolio/Charcoal.jpeg" alt="Charcoal still life of bottles and vases" loading="lazy">
+                            <span class="art-tile__label">Still life · charcoal</span>
+                        </button>
+                        <button class="art-tile" type="button" data-lightbox data-type="image" data-src="assets/images/old-portfolio/Fruits.JPG" data-title="Fruit · colored pencil">
+                            <img src="assets/images/old-portfolio/Fruits.JPG" alt="Colored-pencil drawing of a strawberry, lemon, and blueberries" loading="lazy">
+                            <span class="art-tile__label">Fruit · colored pencil</span>
+                        </button>
+                        <button class="art-tile" type="button" data-lightbox data-type="image" data-src="assets/images/old-portfolio/Self%20Portrait.jpeg" data-title="Self-portrait · graphite">
+                            <img src="assets/images/old-portfolio/Self%20Portrait.jpeg" alt="Graphite self-portrait wearing headphones" loading="lazy">
+                            <span class="art-tile__label">Self-portrait · graphite</span>
+                        </button>
+                        <button class="art-tile" type="button" data-lightbox data-type="image" data-src="assets/images/old-portfolio/Surrealist.jpeg" data-title="Surrealist digital collage">
+                            <img src="assets/images/old-portfolio/Surrealist.jpeg" alt="Digital collage of eyes above a waterfall and rocks" loading="lazy">
+                            <span class="art-tile__label">Surrealist digital collage</span>
+                        </button>
+                        <button class="art-tile" type="button" data-lightbox data-type="image" data-src="assets/images/old-portfolio/pig.JPEG" data-title="Crowned pig · graphite">
+                            <img src="assets/images/old-portfolio/pig.JPEG" alt="Graphite drawing of a pig wearing a crown" loading="lazy">
+                            <span class="art-tile__label">Crowned pig · graphite</span>
+                        </button>
+                        <button class="art-tile" type="button" data-lightbox data-type="video" data-src="assets/images/old-portfolio/ARTT%20110%20Final%20copy.mp4" data-title="Headphones · 16-frame hand-drawn animation, ARTT 110">
+                            <video muted loop playsinline autoplay preload="metadata" src="assets/images/old-portfolio/ARTT%20110%20Final%20copy.mp4" aria-label="Hand-drawn frame-by-frame animation of headphones rotating"></video>
+                            <span class="art-tile__label">Headphones · hand-drawn animation</span>
+                        </button>
+                    </div>
+                </article>
+            </li>
+
+            <!-- 7. TELEKINESIS (closer) -->
+            <li>
+                <article class="project" id="telekinesis">
+                    <div class="project__media">
+                        <button class="video-thumb etc-thumb" type="button" data-lightbox data-type="youtube"
+                            data-youtube-id="TxKyq2n_x-o" data-title="Telekinesis: Give Me a Hand">
+                            <img src="https://img.youtube.com/vi/TxKyq2n_x-o/hqdefault.jpg" alt="Telekinesis VR gameplay" loading="lazy">
+                            <span class="video-thumb__play">▶ Watch gameplay</span>
+                        </button>
+                    </div>
+                    <div class="project__body">
+                        <p class="project__lens">VR game</p>
+                        <p class="project__context">Spring 2025 · IMD Showcase</p>
+                        <h3 class="project__title"><em>Telekinesis: Give Me a Hand</em></h3>
+                        <p class="project__summary">A controller-free VR obstacle course driven entirely by hand tracking: give a thumbs up to move, pinch to grab, and throw to throw. We designed every gesture to feel as realistic and intuitive as possible.</p>
+                    </div>
+                    <dl class="project__facts">
+                        <div><dt>My role</dt><dd>5-person team. Started as artistic director, became a primary developer when the team shrank, then project manager. I reduced gesture-recognition latency and ran user testing to make the gestures more accessible.</dd></div>
+                        <div><dt>Tools</dt><dd>Unity · C# · Meta Quest 2 hand tracking</dd></div>
+                    </dl>
+                    <ul class="project__links">
+                        <li><a href="https://www.youtube.com/watch?v=TxKyq2n_x-o" target="_blank" rel="noopener">Video</a></li>
+                    </ul>
+                </article>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- ======================= RESEARCH (light) ======================= -->
+<section class="section" id="research">
+    <div class="wrap">
+        <h2 class="section-title">Research</h2>
+        <p class="section-intro">Research deepens my understanding of the technical side of the field and has taught me to test my ideas rigorously.</p>
+        <div class="etc-research">
+            <figure class="etc-research__photo">
+                <button class="etc-thumb" type="button" data-lightbox data-type="image"
+                    data-src="assets/images/research.jpeg" data-title="With my Best Paper Honorable Mention, IEEE BigData 2026">
+                    <img src="assets/images/research.jpeg" alt="Zoya Rahman holding her Best Paper Honorable Mention award at IEEE BigData 2026" loading="lazy">
+                    <span class="media-zoom__hint">Expand</span>
+                </button>
+            </figure>
+            <div class="etc-research__papers">
+            <ul class="pub-list">
+                <li class="pub">
+                    <h3 class="pub__title">Estimating IFCB-Derived Aggregate Biovolume Density from PACE Hyperspectral Reflectance with Limited Matchups</h3>
+                    <p class="pub__authors"><strong>Zoya Rahman</strong>, Abdul Rahem Ariff, Myungin Lee</p>
+                    <p class="pub__venue">IEEE BigData 2026 Undergraduate &amp; REU Consortium · Best Paper Honorable Mention</p>
+                </li>
+                <li class="pub">
+                    <h3 class="pub__title">CoVaFold: Towards Transferable Protein Representations through Contractive Variational Learning</h3>
+                    <p class="pub__authors">Pranavh Vallabhaneni*, Aarnav Tare*, <strong>Zoya Rahman*</strong>, Erica Muragaki, Fardina Fathmiul Alam</p>
+                    <p class="pub__venue">CSBW 2026, co-located with IEEE BIBM 2026 · Best Paper Award</p>
+                </li>
+                <li class="pub">
+                    <h3 class="pub__title">Structural Representation Learning for Remote Homology Detection of Unseen Protein Families</h3>
+                    <p class="pub__authors"><strong>Zoya Rahman*</strong>, Pranavh Vallabhaneni*, Aarnav Tare*, Erica Muragaki, Fardina Fathmiul Alam</p>
+                    <p class="pub__venue">CSBW 2026, co-located with IEEE BIBM 2026 · Oral presentation</p>
+                </li>
+            </ul>
+            <p class="pub-note">* Co-first author</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======================= CONTACT ======================= -->
+<section class="section contact" id="contact">
+    <div class="wrap">
+        <div class="etc-contact">
+            <figure class="etc-contact__photo">
+                <img src="assets/images/headshot-900.jpg" alt="Portrait of Zoya Rahman" width="900" height="600" loading="lazy">
+            </figure>
+
+            <div class="etc-contact__body">
+                <h2 class="etc-contact__title">Get in touch</h2>
+                <p class="etc-contact__intro">Questions about my work, or want to collaborate? Send me a note or find me below.</p>
+
+                <ul class="etc-contact__cards">
+                    <li><a class="etc-card etc-card--peach" href="mailto:zrahman1@terpmail.umd.edu">
+                        <span class="etc-card__label">Email</span>
+                        <span class="etc-card__value">zrahman1@terpmail.umd.edu</span></a></li>
+                    <li><a class="etc-card etc-card--red" href="assets/Zoya_Rahman_CV.pdf" target="_blank" rel="noopener">
+                        <span class="etc-card__label">CV</span>
+                        <span class="etc-card__value">Download PDF</span></a></li>
+                    <li><a class="etc-card etc-card--violet" href="https://github.com/zoyanashita" target="_blank" rel="noopener">
+                        <span class="etc-card__label">GitHub</span>
+                        <span class="etc-card__value">@zoyanashita</span></a></li>
+                    <li><a class="etc-card etc-card--gold" href="https://www.linkedin.com/in/zoya-rahman-dmv" target="_blank" rel="noopener">
+                        <span class="etc-card__label">LinkedIn</span>
+                        <span class="etc-card__value">zoya-rahman-dmv</span></a></li>
+                </ul>
+
+                <!-- Opens the visitor's email app with the message filled in (no server needed). -->
+                <form class="etc-form" id="contact-form" data-to="zrahman1@terpmail.umd.edu">
+                    <p class="etc-form__head">Send me a message</p>
+                    <label class="visually-hidden" for="cf-name">Your name</label>
+                    <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+                    <label class="visually-hidden" for="cf-message">Message</label>
+                    <textarea id="cf-message" name="message" rows="1" placeholder="Your message" required></textarea>
+                    <button class="etc-form__send" type="submit">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="wrap footer__inner">
+        <p>© <span id="year">2026</span> Zoya Rahman</p>
+        <p><a href="#top">Back to top</a></p>
+    </div>
+</footer>
+
+<!-- Lightbox for every [data-lightbox] button -->
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox__bar">
+        <p class="lightbox__title" id="lightbox-title"></p>
+        <button class="lightbox__close" type="button">Close</button>
+    </div>
+    <div class="lightbox__body"></div>
+</dialog>
+
+<script src="etc.js" defer></script>
+</body>
+</html>
